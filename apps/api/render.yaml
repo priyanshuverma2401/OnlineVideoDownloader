@@ -1,0 +1,22 @@
+# Render Blueprint. Place this file at the REPO ROOT for auto-detection, or create the
+# service manually in the dashboard (see README "Deploy to Render").
+# If the repo is a monorepo, set the service Root Directory to: OnlineVideoDownloader/apps/api
+services:
+  - type: web
+    name: onlinevideodownloader-api
+    runtime: docker
+    rootDir: OnlineVideoDownloader/apps/api
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://onlinevideodownloader.com,https://www.onlinevideodownloader.com
+      - key: MAX_CONCURRENT_DOWNLOADS
+        value: "4"
+      - key: RATE_LIMIT_PER_MIN
+        value: "30"
+      - key: REQUEST_TIMEOUT_SEC
+        value: "60"
